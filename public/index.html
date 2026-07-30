@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>空地协同网页版地面站</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">DEPLOY ON 地瓜派 / WIFI TELEMETRY / CONTEST DASHBOARD</p>
+          <h1>陆空协同智能消防系统地面站</h1>
+          <p class="subhead">
+            面向 400cm × 500cm 赛场，集中展示任务状态、实时场地、遥测信息、事件流和设备接入地址。
+          </p>
+        </div>
+        <div class="hero-grid">
+          <article class="hero-card">
+            <span>当前任务</span>
+            <strong id="missionLabel">抛投任务</strong>
+            <small id="missionPhase">待机</small>
+          </article>
+          <article class="hero-card">
+            <span>任务计时</span>
+            <strong id="missionTimer">00:00.0</strong>
+            <small id="missionRemaining">剩余 90.0s</small>
+          </article>
+          <article class="hero-card">
+            <span>系统在线</span>
+            <strong id="systemOnline">0 / 2</strong>
+            <small id="serverTime">--</small>
+          </article>
+        </div>
+        <div class="simulation-toolbar">
+          <button id="startSimulationButton" class="action-button primary" type="button">手动启动模拟</button>
+          <button id="stopSimulationButton" class="action-button" type="button">停止模拟</button>
+          <span id="simulationStateText" class="simulation-state">未启动</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel field-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">FIELD MAP</p>
+              <h2>比赛场地实时图</h2>
+            </div>
+            <div class="legend">
+              <span><i class="dot dot-drone"></i>无人机</span>
+              <span><i class="dot dot-car"></i>小车</span>
+              <span><i class="dot dot-home"></i>起降点 H</span>
+            </div>
+          </div>
+          <div class="field-stage">
+            <svg id="fieldMap" viewBox="0 0 560 700" aria-label="竞赛场地地图"></svg>
+          </div>
+        </section>
+
+        <article class="panel telemetry-panel">
+          <div class="panel-head compact">
+            <div>
+              <p class="panel-kicker">DRONE</p>
+              <h2>无人机遥测</h2>
+            </div>
+            <div id="droneOnline" class="status-pill offline">离线</div>
+          </div>
+          <dl class="telemetry-grid">
+            <div><dt>状态</dt><dd id="droneStatus">待机</dd></div>
+            <div><dt>位置</dt><dd id="dronePosition">0, 0, 0 cm</dd></div>
+            <div><dt>航向</dt><dd id="droneHeading">0°</dd></div>
+            <div><dt>速度</dt><dd id="droneSpeed">0 cm/s</dd></div>
+            <div><dt>链路</dt><dd id="droneLink">--</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel telemetry-panel">
+          <div class="panel-head compact">
+            <div>
+              <p class="panel-kicker">CAR</p>
+              <h2>小车遥测</h2>
+            </div>
+            <div id="carOnline" class="status-pill offline">离线</div>
+          </div>
+          <dl class="telemetry-grid">
+            <div><dt>状态</dt><dd id="carStatus">待机</dd></div>
+            <div><dt>位置</dt><dd id="carPosition">0, 0, 0 cm</dd></div>
+            <div><dt>速度</dt><dd id="carSpeed">0 cm/s</dd></div>
+            <div><dt>进度</dt><dd id="carProgress">0%</dd></div>
+            <div><dt>链路</dt><dd id="carLink">--</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel event-panel">
+          <div class="panel-head compact">
+            <div>
+              <p class="panel-kicker">EVENTS</p>
+              <h2>任务事件流</h2>
+            </div>
+          </div>
+          <div id="eventLog" class="event-log"></div>
+        </article>
+
+        <article class="panel endpoint-panel">
+          <div class="panel-head compact">
+            <div>
+              <p class="panel-kicker">WIFI API</p>
+              <h2>设备接入地址</h2>
+            </div>
+          </div>
+          <ul class="endpoint-list">
+            <li><code>GET /api/state</code></li>
+            <li><code>GET /api/stream</code></li>
+            <li><code>POST /api/devices/drone/telemetry</code></li>
+            <li><code>POST /api/devices/car/telemetry</code></li>
+            <li><code>POST /api/events</code></li>
+          </ul>
+        </article>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

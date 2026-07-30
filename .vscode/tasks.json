@@ -1,0 +1,87 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Diguapai: Deploy Website",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/deploy/vscode-deploy-diguapai.sh"
+      ],
+      "windows": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/deploy/vscode-deploy-diguapai.ps1"
+        ]
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Diguapai: Service Status",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/deploy/vscode-status-diguapai.sh"
+      ],
+      "windows": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/deploy/vscode-status-diguapai.ps1"
+        ]
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Diguapai: View Logs",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/deploy/vscode-logs-diguapai.sh"
+      ],
+      "windows": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/deploy/vscode-logs-diguapai.ps1"
+        ]
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Local: Start Preview",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "start"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

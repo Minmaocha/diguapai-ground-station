@@ -1,0 +1,17 @@
+[Unit]
+Description=Browser Ground Station for Land-Air Cooperative UAV Task
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__APP_DIR__
+ExecStart=/usr/bin/env node __APP_DIR__/server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+Environment=HOST=0.0.0.0
+Environment=PORT=8080
+
+[Install]
+WantedBy=multi-user.target

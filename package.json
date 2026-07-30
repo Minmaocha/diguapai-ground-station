@@ -1,0 +1,14 @@
+{
+  "name": "diguapai-ground-station",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight browser-based ground station for the 2026 TI Cup land-air cooperative UAV task.",
+  "scripts": {
+    "start": "node server.js",
+    "mock:drop": "node scripts/mock-devices.js drop",
+    "mock:landing": "node scripts/mock-devices.js landing"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
